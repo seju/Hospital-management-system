@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePlus - Medical EMI Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2 family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        /* Custom Slider (Scrollbar) Appearance */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: #2563eb;
+            border: 4px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex text-slate-800">
+
+    <aside class="w-72 bg-[#0f172a] text-slate-400 flex flex-col justify-between p-6 shrink-0 hidden md:flex">
+        <div class="space-y-8">
+            <div class="flex items-center gap-3 px-2">
+                <div class="bg-blue-600 text-white p-2.5 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/30">
+                    <i class="fa-solid fa-square-h text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-extrabold text-lg tracking-tight leading-none">CarePlus</h1>
+                    <span class="text-xs text-slate-500 font-medium">Hospital Management</span>
+                </div>
+            </div>
+
+            <nav class="space-y-1">
+                <a href="/dashboard" class="flex items-center gap-4 px-4 py-3.5 rounded-xl font-semibold transition-all hover:text-white group">
+                    <i class="fa-solid fa-chart-pie text-lg text-slate-500 group-hover:text-blue-500"></i>
+                    Dashboard
+                </a>
+                <a href="/doctors" class="flex items-center gap-4 px-4 py-3.5 rounded-xl font-semibold transition-all hover:text-white group">
+                    <i class="fa-solid fa-user-doctor text-lg text-slate-500 group-hover:text-blue-500"></i>
+                    Doctors List
+                </a>
+                <a href="/appointments" class="flex items-center gap-4 px-4 py-3.5 rounded-xl font-semibold transition-all hover:text-white group">
+                    <i class="fa-regular fa-calendar-check text-lg text-slate-500 group-hover:text-blue-500"></i>
+                    Appointments
+                </a>
+                <a href="/patients" class="flex items-center gap-4 px-4 py-3.5 rounded-xl font-semibold transition-all hover:text-white group">
+                    <i class="fa-solid fa-users text-lg text-slate-500 group-hover:text-blue-500"></i>
+                    Patients
+                </a>
+                <a href="/emi_calculator" class="flex items-center gap-4 px-4 py-3.5 bg-blue-600 text-white rounded-xl font-semibold shadow-lg shadow-blue-600/20">
+                    <i class="fa-solid fa-calculator text-lg"></i>
+                    EMI Calculator
+                </a>
+            </nav>
+        </div>
+
+        <div>
+            <a href="/logout" class="flex items-center gap-4 px-4 py-3.5 text-red-400 hover:bg-red-500/10 rounded-xl font-semibold transition-all">
+                <i class="fa-solid fa-arrow-right-from-bracket text-lg"></i>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-10 flex items-center justify-center overflow-y-auto">
+        
+        <div class="bg-white rounded-3xl shadow-xl max-w-5xl w-full p-6 md:p-10 flex flex-col lg:flex-row gap-8 items-stretch">
+            
+            <div class="flex-1 space-y-8 py-2">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Medical EMI Calculator</h2>
+                    <p class="text-sm text-slate-400 font-medium mt-1">Estimate your medical treatment financial breakdown</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-base font-bold text-slate-700">Treatment Amount</label>
+                        <span class="text-lg font-extrabold text-blue-600">₹<span id="amountTxt">50,000</span></span>
+                    </div>
+                    <input type="range" id="amount" min="10000" max="1000000" step="5000" value="50000" oninput="updateCalculator()">
+                    <div class="flex justify-between text-xs font-semibold text-slate-400">
+                        <span>₹10K</span>
+                        <span>₹10 Lakh</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-base font-bold text-slate-700">Interest Rate (% p.a.)</label>
+                        <span class="text-lg font-extrabold text-blue-600"><span id="interestTxt">10</span>%</span>
+                    </div>
+                    <input type="range" id="interest" min="0" max="25" step="0.5" value="10" oninput="updateCalculator()">
+                    <div class="flex justify-between text-xs font-semibold text-slate-400">
+                        <span>0%</span>
+                        <span>25%</span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center">
+                        <label class="text-base font-bold text-slate-700">Tenure (Months)</label>
+                        <span class="text-lg font-extrabold text-blue-600"><span id="monthsTxt">12</span> Months</span>
+                    </div>
+                    <input type="range" id="months" min="3" max="60" step="3" value="12" oninput="updateCalculator()">
+                    <div class="flex justify-between text-xs font-semibold text-slate-400">
+                        <span>3 Months</span>
+                        <span>60 Months</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-96 bg-blue-600 text-white rounded-3xl p-8 flex flex-col justify-center shadow-lg shadow-blue-600/30">
+                <div class="space-y-1">
+                    <p class="text-sm font-medium text-blue-100 opacity-90 tracking-wide">Monthly EMI</p>
+                    <h1 class="text-5xl font-extrabold tracking-tight select-all" id="emiValue">₹0</h1>
+                    <p class="text-sm font-medium text-blue-100 opacity-75 pt-1">
+                        per month for <span id="resTenure">12</span> months
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-white/20 space-y-4 text-sm font-medium">
+                    <div class="flex justify-between text-blue-100">
+                        <span>Treatment Amount</span>
+                        <span class="text-white font-bold" id="resPrincipal">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-blue-100">
+                        <span>Total Interest Payable</span>
+                        <span class="text-white font-bold" id="resInterest">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-white text-base font-bold pt-3 border-t border-white/10">
+                        <span>Total Payment</span>
+                        <span id="resTotal">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script>
+    function updateCalculator() {
+        let principal = parseFloat(document.getElementById('amount').value);
+        let interestRate = parseFloat(document.getElementById('interest').value);
+        let totalMonths = parseFloat(document.getElementById('months').value);
+
+        // સ્લાઇડરની ઉપરની કિંમતો બદલવા માટે
+        document.getElementById('amountTxt').innerText = principal.toLocaleString('en-IN');
+        document.getElementById('interestTxt').innerText = interestRate;
+        document.getElementById('monthsTxt').innerText = totalMonths;
+        document.getElementById('resTenure').innerText = totalMonths;
+
+        // EMI ગણતરી માટેનું ફોર્મ્યુલા
+        let monthlyInterest = (interestRate / 100) / 12;
+        let emi = 0;
+
+        if (monthlyInterest === 0) {
+            emi = principal / totalMonths;
+        } else {
+            emi = (principal * monthlyInterest * Math.pow(1 + monthlyInterest, totalMonths)) / (Math.pow(1 + monthlyInterest, totalMonths) - 1);
+        }
+
+        let totalPayment = emi * totalMonths;
+        let totalInterestPayable = totalPayment - principal;
+
+        // જમણી બાજુના વાદળી બોક્સમાં કિંમતો સેટ કરવી
+        document.getElementById('emiValue').innerText = "₹" + Math.round(emi).toLocaleString('en-IN');
+        document.getElementById('resPrincipal').innerText = "₹" + principal.toLocaleString('en-IN');
+        document.getElementById('resInterest').innerText = "₹" + Math.round(totalInterestPayable).toLocaleString('en-IN');
+        document.getElementById('resTotal').innerText = "₹" + Math.round(totalPayment).toLocaleString('en-IN');
+    }
+
+    // પેજ લોડ થતાની સાથે જ પહેલી વાર ગણતરી રન કરવા માટે
+    updateCalculator();
+    </script>
+ 
+<a href="https://api.whatsapp.com/send?phone=919724464245&text=Hello,%20I%20need%20financial%20assistance%20regarding%20Hospital%20Treatment." 
+    target="_blank" 
+    style="position: fixed; bottom: 24px; right: 24px; background-color: #25D366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 9999; transition: transform 0.2s ease;"
+    onmouseover="this.style.transform='scale(1.1)'"
+    onmouseout="this.style.transform='scale(1)'">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width: 36px; height: 36px;">
+ </a>
+
+</body>
+</html>

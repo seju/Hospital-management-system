@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePlus - Professional Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-slate-900 text-white flex flex-col justify-between hidden md:flex shadow-xl">
+        <div>
+            <div class="p-6 flex items-center gap-3 border-b border-slate-800">
+                <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-lg shadow-blue-500/30">
+                    <i class="fa-solid fa-hospital-user text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-wide">CarePlus</h1>
+                    <p class="text-xs text-slate-400">Hospital Management</p>
+                </div>
+            </div>
+            
+            <nav class="p-4 space-y-1.5">
+                <a href="/dashboard" class="flex items-center gap-3 px-4 py-3 bg-blue-600 text-white rounded-xl font-medium transition-all duration-200 shadow-md shadow-blue-600/10">
+                    <i class="fa-solid fa-chart-pie text-lg opacity-90"></i> Dashboard
+                </a>
+                <a href="/doctors" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800/60 hover:text-white rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-user-doctor text-lg"></i> Doctors List
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800/60 hover:text-white rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-calendar-check text-lg"></i> Appointments
+                </a>
+                <a href="/patients" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-800/60 hover:text-white rounded-xl font-medium transition-all">
+                    <i class="fa-solid fa-users text-lg"></i> Patients
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-800">
+            <a href="/logout" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 hover:text-red-300 rounded-xl font-medium transition-all">
+                <i class="fa-solid fa-right-from-bracket text-lg"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        
+        <header class="bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10 shadow-xs">
+            <div class="flex items-center gap-3">
+                <h2 class="text-xl font-bold text-slate-900">Admin Dashboard Overview</h2>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 py-1.5 px-3.5 rounded-full shadow-2xs">
+                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
+                    A
+                </div>
+                <!--<span class="text-sm font-semibold text-slate-700">Admin Account</span> -->
+                <a href="/admin" class="btn-admin">Admin Account</a> 
+    
+    <!-- આ નવો કોડ તેની બરાબર બાજુમાં ઉમેરો -->
+    <a href="/emi_calculator" target="_blank" class="btn-emi" style="margin-left: 15px; text-decoration: none; color: #3498db; font-weight: bold;">📊 EMI Calculator</a>
+            </div>
+        </header>
+
+        <div class="p-8 w-full mx-auto space-y-8">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-400 tracking-wide uppercase">Total Doctors</p>
+                        <h3 class="text-3xl font-bold text-slate-900 mt-1">{{ doctors_count }}</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-doctor"></i></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-400 tracking-wide uppercase">Appointments</p>
+                        <h3 class="text-3xl font-bold text-slate-900 mt-1">{{ appointments_count }}</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-calendar-day"></i></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-xs flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-400 tracking-wide uppercase">New Patients</p>
+                        <h3 class="text-3xl font-bold text-slate-900 mt-1">{{ patients_count }}</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl"><i class="fa-solid fa-hospital-user"></i></div>
+                </div>
+            </div>
+
+            <div class="bg-linear-to-r from-slate-900 to-slate-800 rounded-3xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+                <div class="space-y-2 text-center md:text-left">
+                    <h3 class="text-2xl font-bold">Welcome Back, Admin! 👋</h3>
+                    <p class="text-slate-400 text-sm max-w-md">All systems are running smoothly. Use the sidebar navigation menu to add or view specific details about Doctors, Patients, and Appointments.</p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="/doctors" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-600/20">Manage Doctors</a>
+                    <a href="/patients" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 rounded-xl font-bold text-sm transition-all shadow-lg shadow-amber-500/20">Manage Patients</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

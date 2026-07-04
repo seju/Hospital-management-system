@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hospital Management System</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<h2>HMS</h2>
+<nav>
+<button class="nav-btn active" data-target="dashboard">Dashboard</button>
+<button class="nav-btn" data-target="patients">Patients</button>
+<button class="nav-btn" data-target="doctors">Doctors</button>
+<button class="nav-btn" data-target="appointments">Appointments</button>
+</nav>
+</aside>
+<main class="main">
+<header class="topbar">
+hospital manangement system project create
+frontend javascript , html css
+[1] [2] [3]
+Project structure
+[4] [5]
+Starter code
+index.html
+<h1>Hospital Management System</h1>
+<input type="text" id="searchInput" placeholder="Search patient / doctor..."
+</header>
+<section id="dashboard" class="section active">
+<div class="cards">
+<div class="card"><h3>Patients</h3><p id="patientCount">0</p></div>
+<div class="card"><h3>Doctors</h3><p id="doctorCount">0</p></div>
+<div class="card"><h3>Appointments</h3><p id="appointmentCount">0</p></div>
+</div>
+</section>
+<section id="patients" class="section">
+<h2>Patients</h2>
+<form id="patientForm" class="form">
+<input type="text" id="patientName" placeholder="Patient name" required />
+<input type="number" id="patientAge" placeholder="Age" required />
+<input type="text" id="patientDisease" placeholder="Disease" required />
+<button type="submit">Add Patient</button>
+</form>
+<div id="patientList" class="list"></div>
+</section>
+<section id="doctors" class="section">
+<h2>Doctors</h2>
+<form id="doctorForm" class="form">
+<input type="text" id="doctorName" placeholder="Doctor name" required />
+<input type="text" id="doctorSpecialty" placeholder="Specialty" required />
+<button type="submit">Add Doctor</button>
+</form>
+<div id="doctorList" class="list"></div>
+</section>
+<section id="appointments" class="section">
+<h2>Appointments</h2>
+<form id="appointmentForm" class="form">
+<input type="text" id="appPatient" placeholder="Patient name" required />
+<input type="text" id="appDoctor" placeholder="Doctor name" required />
+<input type="date" id="appDate" required />
+<button type="submit">Book Appointment</button>
+</form>
+<div id="appointmentList" class="list"></div>
+</section>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
